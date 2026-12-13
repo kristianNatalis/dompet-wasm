@@ -1,0 +1,16 @@
+{
+  "name": "dompet-wasm",
+  "type": "module",
+  "description": "Aplikasi manajemen keuangan pribadi 100% statis berbasis Rust WebAssembly",
+  "version": "0.1.0",
+  "files": [
+    "dompet_wasm_bg.wasm",
+    "dompet_wasm.js",
+    "dompet_wasm.d.ts"
+  ],
+  "main": "dompet_wasm.js",
+  "types": "dompet_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

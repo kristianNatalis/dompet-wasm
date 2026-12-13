@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DompetWASM — Manajemen Keuangan Pribadi (Rust WebAssembly)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigasi (Desktop) -->
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">Rp</div>
+        <div>
+          <div class="brand-name">DompetWASM</div>
+          <div class="brand-sub">Rust WASM • 100% Lokal</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="desktop-nav">
+        <button class="nav-item active" data-tab="ringkasan">
+          <span class="nav-icon">◈</span><span>Ringkasan</span>
+        </button>
+        <button class="nav-item" data-tab="transaksi">
+          <span class="nav-icon">⇄</span><span>Transaksi &amp; Dompet</span>
+        </button>
+        <button class="nav-item" data-tab="anggaran">
+          <span class="nav-icon">◫</span><span>Anggaran (YNAB)</span>
+        </button>
+        <button class="nav-item" data-tab="tagihan">
+          <span class="nav-icon">⏱</span><span>Tagihan &amp; Utang</span>
+        </button>
+        <button class="nav-item" data-tab="tabungan">
+          <span class="nav-icon">◎</span><span>Target Tabungan</span>
+        </button>
+        <button class="nav-item" data-tab="backup">
+          <span class="nav-icon">⇩</span><span>Backup &amp; Ekspor</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="engine-badge">
+          <span class="dot-live"></span>
+          <span>Engine: <strong>rust_decimal</strong> + <strong>WASM</strong></span>
+        </div>
+        <button class="btn btn-ghost btn-sm full-width" id="btn-theme-toggle" type="button">
+          Mode Terang
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="page-title" id="page-title">Ringkasan Keuangan</h1>
+          <div class="month-switcher" aria-label="Pilih Periode Bulan">
+            <button class="icon-btn" id="btn-prev-month" title="Bulan Sebelumnya" type="button">‹</button>
+            <span class="month-label" id="active-month-label">-</span>
+            <button class="icon-btn" id="btn-next-month" title="Bulan Berikutnya" type="button">›</button>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-secondary" id="btn-load-sample" type="button">Muat Data Contoh</button>
+          <button class="btn btn-primary" id="btn-quick-tx" type="button">+ Transaksi</button>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+        <!-- Tab: Ringkasan -->
+        <section class="tab-panel active" id="tab-ringkasan"></section>
+        <!-- Tab: Transaksi & Dompet -->
+        <section class="tab-panel" id="tab-transaksi"></section>
+        <!-- Tab: Anggaran -->
+        <section class="tab-panel" id="tab-anggaran"></section>
+        <!-- Tab: Tagihan & Utang -->
+        <section class="tab-panel" id="tab-tagihan"></section>
+        <!-- Tab: Target Tabungan -->
+        <section class="tab-panel" id="tab-tabungan"></section>
+        <!-- Tab: Backup & Ekspor -->
+        <section class="tab-panel" id="tab-backup"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi Bawah (Mobile) -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi Seluler">
+    <button class="mobile-nav-item active" data-tab="ringkasan"><span>◈</span><small>Ringkasan</small></button>
+    <button class="mobile-nav-item" data-tab="transaksi"><span>⇄</span><small>Transaksi</small></button>
+    <button class="mobile-nav-item" data-tab="anggaran"><span>◫</span><small>Anggaran</small></button>
+    <button class="mobile-nav-item" data-tab="tagihan"><span>⏱</span><small>Tagihan</small></button>
+    <button class="mobile-nav-item" data-tab="tabungan"><span>◎</span><small>Target</small></button>
+    <button class="mobile-nav-item" data-tab="backup"><span>⇩</span><small>Backup</small></button>
+  </nav>
+
+  <!-- Modal Global -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

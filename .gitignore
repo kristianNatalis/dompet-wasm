@@ -1,0 +1,17 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Data keuangan pribadi (jangan pernah ter-commit ke repo)
+backup-keuangan-*.json
+laporan-keuangan-*.xlsx
+*.xlsx
+
+# Vercel & environment
+.vercel
+.env
+.env.*
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
